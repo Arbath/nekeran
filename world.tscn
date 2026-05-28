@@ -1,0 +1,122 @@
+[gd_scene format=3 uid="uid://drap7fb6ishlb"]
+
+[ext_resource type="PackedScene" uid="uid://dales3hjsdsh0" path="res://kelereng.tscn" id="1_f3sb7"]
+[ext_resource type="Script" uid="uid://divyhki3cda2j" path="res://world.gd" id="1_tlwt5"]
+[ext_resource type="PackedScene" uid="uid://c0qh6hms8oxpl" path="res://kelereng_target.tscn" id="2_fj7yv"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_f3sb7"]
+size = Vector2(1219.875, 14.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fj7yv"]
+size = Vector2(43, 644.25)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tlwt5"]
+size = Vector2(200, 200)
+
+[sub_resource type="LabelSettings" id="LabelSettings_tlwt5"]
+font_size = 40
+
+[sub_resource type="LabelSettings" id="LabelSettings_aqk2v"]
+font_color = Color(1, 1, 1, 0.79607844)
+outline_color = Color(0.105882354, 0.105882354, 0.105882354, 0.8235294)
+
+[node name="World" type="Node2D" unique_id=1728517674]
+script = ExtResource("1_tlwt5")
+scene_pemain = ExtResource("1_f3sb7")
+scene_target = ExtResource("2_fj7yv")
+
+[node name="Pembatas" type="StaticBody2D" parent="." unique_id=793041333]
+position = Vector2(-133, 56)
+
+[node name="bawah" type="CollisionShape2D" parent="Pembatas" unique_id=1536655216]
+position = Vector2(721, 595)
+shape = SubResource("RectangleShape2D_f3sb7")
+
+[node name="atas" type="CollisionShape2D" parent="Pembatas" unique_id=1078196051]
+position = Vector2(721, -54)
+shape = SubResource("RectangleShape2D_f3sb7")
+
+[node name="kanan" type="CollisionShape2D" parent="Pembatas" unique_id=210446224]
+position = Vector2(1309, 268)
+shape = SubResource("RectangleShape2D_fj7yv")
+
+[node name="kiri" type="CollisionShape2D" parent="Pembatas" unique_id=274829553]
+position = Vector2(115, 258)
+shape = SubResource("RectangleShape2D_fj7yv")
+
+[node name="ZonaPoin" type="Area2D" parent="." unique_id=1918935656]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ZonaPoin" unique_id=762977595]
+shape = SubResource("RectangleShape2D_tlwt5")
+
+[node name="Line2D" type="Line2D" parent="ZonaPoin/CollisionShape2D" unique_id=200893848]
+position = Vector2(-98.742355, -94.64137)
+scale = Vector2(0.7737903, 1.3931035)
+points = PackedVector2Array(3, -2, 252, -3, 252, 136, 2, 136, 2, -2)
+width = 3.0
+
+[node name="TurnTimer" type="Timer" parent="." unique_id=1980459238]
+wait_time = 10.0
+one_shot = true
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1395898526]
+
+[node name="ZonaKontrolVirtual" type="ColorRect" parent="CanvasLayer" unique_id=289077712]
+anchors_preset = -1
+anchor_left = 0.91800004
+anchor_top = 0.85300004
+anchor_right = 0.91800004
+anchor_bottom = 0.85300004
+offset_left = -50.53601
+offset_top = -49.74402
+offset_right = 49.46399
+offset_bottom = 50.25598
+grow_horizontal = 0
+grow_vertical = 0
+color = Color(1, 1, 1, 0.11764706)
+
+[node name="LabelWaktu" type="Label" parent="CanvasLayer" unique_id=865649688]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -20.0
+offset_right = 29.0
+offset_bottom = 34.0
+grow_horizontal = 2
+label_settings = SubResource("LabelSettings_tlwt5")
+horizontal_alignment = 1
+
+[node name="VSlider" type="VSlider" parent="CanvasLayer" unique_id=873392927]
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = 291.0
+offset_right = 36.0
+offset_bottom = -54.0
+grow_vertical = 2
+min_value = 1.0
+max_value = 3.0
+step = 0.1
+value = 1.0
+
+[node name="LabelPeringkat" type="Label" parent="CanvasLayer" unique_id=831745423]
+anchors_preset = -1
+anchor_right = 0.14756945
+anchor_bottom = 0.22222222
+offset_left = 7.0
+offset_top = 2.0
+offset_right = 7.0
+offset_bottom = 2.0
+label_settings = SubResource("LabelSettings_aqk2v")
+metadata/_edit_use_anchors_ = true
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=2069961576]
+limit_left = 0
+limit_top = 0
+limit_right = 1152
+limit_bottom = 648
+limit_smoothed = true
+
+[connection signal="body_exited" from="ZonaPoin" to="." method="_on_zona_poin_body_exited"]
+[connection signal="timeout" from="TurnTimer" to="." method="_on_turn_timer_timeout"]
+[connection signal="value_changed" from="CanvasLayer/VSlider" to="." method="_on_v_slider_value_changed"]

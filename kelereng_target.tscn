@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://c0qh6hms8oxpl"]
+
+[ext_resource type="Texture2D" uid="uid://biqo7a1diemua" path="res://icon.svg" id="1_f5dww"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_5y8ab"]
+bounce = 0.6
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_tk1fw"]
+radius = 60.827618
+
+[node name="KelerengTarget" type="RigidBody2D" unique_id=1951653895 groups=["target_poin"]]
+physics_material_override = SubResource("PhysicsMaterial_5y8ab")
+gravity_scale = 0.0
+linear_damp = 0.5
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=778368284]
+scale = Vector2(0.103, 0.1)
+texture = ExtResource("1_f5dww")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1967621163]
+scale = Vector2(0.1, 0.1)
+shape = SubResource("CircleShape2D_tk1fw")
