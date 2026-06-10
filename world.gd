@@ -1,38 +1,38 @@
-extends Node2D
+extends Node3D
 
 # --- PENGATURAN DINAMIS MULTIPLAYER ---
-@export var jumlah_pemain = 3 # Ubah angka ini di Inspector untuk menentukan jumlah pemain
-@export var scene_pemain: PackedScene # Taruh file Kelereng.tscn kamu di sini via Inspector
-@export var scene_target: PackedScene # File KelerengTarget.tscn
+@export var jumlah_pemain = 3 
+@export var scene_pemain: PackedScene 
+@export var scene_target: PackedScene 
 
-@export var batas_layar_x = 1152 
-@export var batas_layar_y = 648
-@export var radius_zona = 200.0 
+# --- PERUBAHAN 1: Skala diubah menjadi Meter (Dunia 3D) ---
+@export var batas_arena_x = 10.0 # Jarak maksimal 10 meter dari tengah
+@export var batas_arena_z = 10.0
+@export var radius_zona = 3.0 # Jari-jari zona poin 3 meter
 
 var pemain_sekarang = 1 
 var tunggu_kelereng_berhenti = false 
-
-# Dictionary global untuk menampung data skor & penalti seluruh pemain secara dinamis
 var data_pemain = {}
+var material_baru = StandardMaterial3D.new() # Ini membuat material kosong baru
 
 @onready var label_peringkat = $CanvasLayer/LabelPeringkat
 @onready var label_waktu = $CanvasLayer/LabelWaktu
-@onready var kamera = $Camera2D
+
+# --- PERUBAHAN 2: Kamera dan Benda Fisik 3D ---
+@onready var kamera = $Camera3D 
 @onready var timer_giliran = $TurnTimer
-@onready var zona_poin = $ZonaPoin
+@onready var zona_poin = $Area3D # Pastikan Node ini adalah Area3D
 
 func _ready():
 	randomize()
-	zona_poin.global_position = get_viewport_rect().size / 2.0
 	
-	# 1. Inisialisasi Data dan Auto-Spawn Kelereng Pemain
+	# Di 3D, Zona Poin utama biasanya kita letakkan tepat di tengah dunia (0, 0, 0)
+	zona_poin.global_position = Vector3.ZERO
+	
 	for id in range(1, jumlah_pemain + 1):
-		# Buat slot data kosong untuk setiap pemain
 		data_pemain[id] = {"skor": 0, "penalti": 0}
-		# Panggil fungsi untuk spawn kelerengnya ke lapangan
 		spawn_kelereng_pemain_baru(id)
 	
-	# 2. Inisiasi 10 Kelereng Target di dalam zona kotak
 	for i in range(10):
 		call_deferred("spawn_target_di_dalam")
 		
@@ -41,62 +41,57 @@ func _ready():
 	mulai_giliran_baru()
 	
 func update_peringkat_visual():
+	# (Fungsi ini 100% SAMA, karena ini adalah murni logika UI 2D)
 	var urutan_skor = []
-	
-	# Salin data dari Dictionary ke Array agar bisa kita urutkan secara kustom
 	for id in data_pemain:
-		urutan_skor.append({
-			"id": id,
-			"skor": data_pemain[id]["skor"]
-		})
-	
-	# Urutkan array menggunakan fungsi Lambda bawaan Godot 4 (Descending / Skor tertinggi ke terendah)
+		urutan_skor.append({"id": id, "skor": data_pemain[id]["skor"]})
 	urutan_skor.sort_custom(func(a, b): return a["skor"] > b["skor"])
 	
-	# Buat string teks multibaris untuk ditampilkan di Label
 	var teks_papan_peringkat = "PAPAN SKOR   \n"
-	
 	for i in range(urutan_skor.size()):
 		var data = urutan_skor[i]
 		var medal = ""
-		
-		# Variasi visual pemanis: Berikan emotikon juara untuk peringkat 1, 2, dan 3
 		if i == 0: medal = "1. "
 		elif i == 1: medal = "2. "
 		elif i == 2: medal = "3. "
 		else: medal = "▫️ "
-		
 		teks_papan_peringkat += medal + "Pemain " + str(data["id"]) + " (" + str(data["skor"]) + ")\n"
-	
-	# Masukkan hasil teks ke komponen Label UI
 	label_peringkat.text = teks_papan_peringkat
 	
-# Fungsi untuk memunculkan kelereng pemain secara otomatis di awal game
 func spawn_kelereng_pemain_baru(id: int):
 	if scene_pemain != null:
 		var pemain_baru = scene_pemain.instantiate()
 		pemain_baru.name = "KelerengP" + str(id)
-		
-		# AUTO FILL ID: Isi properti id_pemain pada skrip kelereng secara otomatis
 		pemain_baru.set("id_pemain", id)
 		
-		# OTOMATIS MEMBEDAKAN WARNA KELERENG:
-		# Menggunakan rumus HSV agar warna setiap pemain berbeda secara merata dan kontras
-		var sprite = pemain_baru.get_node_or_null("Sprite2D")
-		if sprite:
-			sprite.modulate = Color.from_hsv(float(id - 1) / jumlah_pemain, 0.8, 1.0)
-		
-		# Tentukan lokasi spawn acak di luar zona tengah
-		var posisi_tengah = zona_poin.global_position
-		var spawn_x = randf_range(50, batas_layar_x - 50)
-		var spawn_y = randf_range(50, batas_layar_y - 50)
-		
-		while Vector2(spawn_x, spawn_y).distance_to(posisi_tengah) < (radius_zona + 50):
-			spawn_x = randf_range(50, batas_layar_x - 50)
-			spawn_y = randf_range(50, batas_layar_y - 50)
+		# --- PERUBAHAN 3: Memberi Warna pada Mesh 3D ---
+		var mesh = pemain_baru.get_node_or_null("MeshInstance3D")
+		if mesh and mesh.mesh.surface_get_material(0) != null:
+			# Kita DUPLIKAT material dari editor agar tekstur/motif Noise-nya ikut terbawa
+			var material_bermotif = mesh.mesh.surface_get_material(0).duplicate()
 			
-		pemain_baru.global_position = Vector2(spawn_x, spawn_y)
+			# Baru kita ubah warnanya sesuai urutan pemain
+			material_bermotif.albedo_color = Color.from_hsv(float(id - 1) / jumlah_pemain, 0.8, 1.0)
+			
+			# Terapkan material bermotif dan berwarna ini ke kelereng
+			mesh.material_override = material_bermotif
+		
+		# --- PERUBAHAN 4: Mencari Posisi X dan Z di 3D ---
+		var posisi_tengah = zona_poin.global_position
+		var spawn_x = randf_range(-batas_arena_x, batas_arena_x)
+		var spawn_z = randf_range(-batas_arena_z, batas_arena_z)
+		
+		# Sumbu Y diberi angka 0.5 agar kelereng muncul sedikit di atas lantai
+		var posisi_spawn = Vector3(spawn_x, 0.1, spawn_z)
+		
+		# Pastikan tidak spawn di tengah zona poin
+		while posisi_spawn.distance_to(posisi_tengah) < (radius_zona + 2.0):
+			spawn_x = randf_range(-batas_arena_x, batas_arena_x)
+			spawn_z = randf_range(-batas_arena_z, batas_arena_z)
+			posisi_spawn = Vector3(spawn_x, 0.5, spawn_z)
+			
 		add_child(pemain_baru)
+		pemain_baru.global_position = posisi_spawn
 
 func mulai_giliran_baru():
 	tunggu_kelereng_berhenti = false 
@@ -107,7 +102,9 @@ func mulai_giliran_baru():
 func _process(_delta):
 	var kelereng_aktif = dapatkan_kelereng_aktif()
 	if kelereng_aktif != null:
-		kamera.global_position = kelereng_aktif.global_position
+		# --- PERUBAHAN 5: Offset Kamera di Udara ---
+		# Kamera diposisikan persis di atas kelereng (Sumbu Y ditambah 15 meter)
+		kamera.global_position = kelereng_aktif.global_position + Vector3(0, 15, 0)
 		
 	if tunggu_kelereng_berhenti == true:
 		label_waktu.text = "Meluncur..."
@@ -120,32 +117,37 @@ func _process(_delta):
 
 func cek_semua_kelereng_berhenti() -> bool:
 	for node in get_children():
-		if node is RigidBody2D: 
-			if node.linear_velocity.length() > 5.0: 
+		if node is RigidBody3D: 
+			# 1. CEK JURANG: Jika ada benda jatuh dari lantai arena (Sumbu Y minus)
+			if node.global_position.y < -5.0:
+				node.linear_velocity = Vector3.ZERO
+				node.angular_velocity = Vector3.ZERO
+				
+			# 2. REM PAKSA: Jika gerakannya sudah sangat pelan, hentikan total!
+			if node.linear_velocity.length() < 0.3:
+				node.linear_velocity = Vector3.ZERO
+				node.angular_velocity = Vector3.ZERO
+				
+			# 3. EVALUASI: Jika kecepatannya masih di atas 0.1, game belum boleh lanjut
+			if node.linear_velocity.length() > 0.1: 
 				return false 
+				
 	return true
 
-# Mengganti giliran secara dinamis berputar (Loop) menggunakan batas jumlah_pemain
 func ganti_giliran():
 	var total_perulangan_cek = 0
-	
-	# Menggunakan perulangan 'while' untuk mencari pemain berikutnya yang tidak terkena penalti
 	while total_perulangan_cek < jumlah_pemain:
 		pemain_sekarang += 1
 		if pemain_sekarang > jumlah_pemain:
-			pemain_sekarang = 1 # Kembali ke Pemain 1 jika urutan sudah mentok
+			pemain_sekarang = 1 
 		
-		# Cek status penalti pemain terpilih di dalam Dictionary
 		if data_pemain[pemain_sekarang]["penalti"] > 0:
 			data_pemain[pemain_sekarang]["penalti"] -= 1
 			print("Giliran P", pemain_sekarang, " di-skip (Sisa penalti: ", data_pemain[pemain_sekarang]["penalti"], ")")
-			
 			if data_pemain[pemain_sekarang]["penalti"] == 0:
 				bebas_penalti(pemain_sekarang)
-				
 			total_perulangan_cek += 1
 		else:
-			# Ditemukan pemain yang bebas dari penalti, hentikan pencarian
 			break
 		
 	print("--- PERGANTIAN GILIRAN! Sekarang giliran PEMAIN ", pemain_sekarang, " ---")
@@ -165,19 +167,11 @@ func tambah_skor():
 	print("Pemain ", pemain_sekarang, " mendapat poin! Total Skor: ", data_pemain[pemain_sekarang]["skor"])
 	update_peringkat_visual()
 
-func _on_zona_poin_body_exited(body):
-	if body.is_in_group("target_poin"):
-		tambah_skor()
-		await get_tree().create_timer(0.5).timeout
-		body.queue_free()
-
 func hukum_pemain(id, node_kelereng):
 	print("PELANGGARAN! Pemain ", id, " berhenti di dalam area terlarang!")
-	
-	# Ambil data skor terakhir dari dictionary sebelum di-reset
 	var poin_dikembalikan = data_pemain[id]["skor"]
 	data_pemain[id]["skor"] = 0
-	data_pemain[id]["penalti"] = 3 # Setel masa hukuman selama 3 turn kedepan
+	data_pemain[id]["penalti"] = 3 
 	update_peringkat_visual()
 	
 	node_kelereng.set_deferred("freeze", true)
@@ -193,29 +187,33 @@ func spawn_target_di_dalam():
 	if scene_target != null:
 		var target_baru = scene_target.instantiate()
 		var posisi_tengah = zona_poin.global_position
-		var batas_aman = 80.0 
+		
+		var batas_aman = radius_zona * 0.7 
 		var acak_x = randf_range(-batas_aman, batas_aman)
-		var acak_y = randf_range(-batas_aman, batas_aman)
-		target_baru.global_position = posisi_tengah + Vector2(acak_x, acak_y)
+		var acak_z = randf_range(-batas_aman, batas_aman)
+		
 		add_child(target_baru)
+		target_baru.global_position = posisi_tengah + Vector3(acak_x, 0.1, acak_z)
 
 func bebas_penalti(id):
 	print("Masa hukuman Pemain ", id, " selesai!")
 	for node in get_children():
-		if node is RigidBody2D and not node.is_in_group("target_poin") and node.get("id_pemain") == id:
+		if node is RigidBody3D and not node.is_in_group("target_poin") and node.get("id_pemain") == id:
 			node.set_deferred("freeze", false)
 			node.show()
 			
 			var posisi_tengah = zona_poin.global_position
-			var spawn_x = randf_range(50, batas_layar_x - 50)
-			var spawn_y = randf_range(50, batas_layar_y - 50)
+			var spawn_x = randf_range(-batas_arena_x, batas_arena_x)
+			var spawn_z = randf_range(-batas_arena_z, batas_arena_z)
+			var posisi_spawn = Vector3(spawn_x, 0.5, spawn_z)
 			
-			while Vector2(spawn_x, spawn_y).distance_to(posisi_tengah) < (radius_zona + 50):
-				spawn_x = randf_range(50, batas_layar_x - 50)
-				spawn_y = randf_range(50, batas_layar_y - 50)
+			while posisi_spawn.distance_to(posisi_tengah) < (radius_zona + 2.0):
+				spawn_x = randf_range(-batas_arena_x, batas_arena_x)
+				spawn_z = randf_range(-batas_arena_z, batas_arena_z)
+				posisi_spawn = Vector3(spawn_x, 0.5, spawn_z)
 				
-			node.global_position = Vector2(spawn_x, spawn_y)
-			node.linear_velocity = Vector2.ZERO
+			node.global_position = posisi_spawn
+			node.linear_velocity = Vector3.ZERO # Harus Vector3
 
 func _on_turn_timer_timeout():
 	print("WAKTU HABIS! Giliran Pemain ", pemain_sekarang, " dilewati (skip).")
@@ -226,12 +224,22 @@ func kelereng_ditembak():
 	await get_tree().create_timer(0.5).timeout 
 	tunggu_kelereng_berhenti = true
 
-func dapatkan_kelereng_aktif() -> Node2D:
+# --- PERUBAHAN 6: Mengembalikan Node3D ---
+func dapatkan_kelereng_aktif() -> Node3D: 
 	for node in get_children():
-		if node is RigidBody2D and not node.is_in_group("target_poin"):
+		if node is RigidBody3D and not node.is_in_group("target_poin"):
 			if node.get("id_pemain") == pemain_sekarang and node.visible:
 				return node 
 	return null
 
 func _on_v_slider_value_changed(value: float) -> void:
-	kamera.zoom = Vector2(value, value)
+	# Untuk kamera 3D mode Orthogonal, efek zoom menggunakan properti 'size'.
+	# Angka 20.0 adalah contoh ukuran dasar, bisa kamu ubah sesuai selera luas layarmu.
+	kamera.size = 20.0 / value
+
+
+func _on_area_3d_body_exited(body: Node3D) -> void:
+	if body.is_in_group("target_poin"):
+		tambah_skor()
+		await get_tree().create_timer(0.5).timeout
+		body.queue_free()

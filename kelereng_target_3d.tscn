@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://bregd6hnkj0fc"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_d8c5t"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_d8c5t"]
+
+[node name="KelerengTarget3D" type="RigidBody3D" unique_id=1203141835 groups=["target_poin"]]
+linear_damp_mode = 1
+linear_damp = 0.5
+angular_damp_mode = 1
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=2105354502]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
+mesh = SubResource("SphereMesh_d8c5t")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=331237600]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
+shape = SubResource("SphereShape3D_d8c5t")
