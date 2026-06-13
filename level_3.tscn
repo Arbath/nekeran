@@ -1,0 +1,188 @@
+[gd_scene format=3 uid="uid://dukklefnetd6b"]
+
+[ext_resource type="Script" uid="uid://pvtogx5xnuya" path="res://level_3.gd" id="1_1jdk1"]
+[ext_resource type="Texture2D" uid="uid://c377fd2yj1erd" path="res://assets/pasir-halus.png" id="2_6p2dc"]
+[ext_resource type="Texture2D" uid="uid://cy05axx17ki" path="res://assets/rumput-hijau.png" id="3_fmu3g"]
+[ext_resource type="PackedScene" uid="uid://ch5vln2j32s41" path="res://player.tscn" id="4_7ds5r"]
+[ext_resource type="PackedScene" uid="uid://o21eevuis5n" path="res://player_target.tscn" id="5_liaj6"]
+[ext_resource type="AudioStream" uid="uid://dj2uesse1syfe" path="res://assets/MinotaurToram.mp3" id="6_6p2dc"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_hbghi"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_hn12h"]
+sky_material = SubResource("ProceduralSkyMaterial_hbghi")
+
+[sub_resource type="Environment" id="Environment_ihfcg"]
+background_mode = 2
+sky = SubResource("Sky_hn12h")
+tonemap_mode = 2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ihfcg"]
+albedo_color = Color(0.5, 0.5, 0.5, 0)
+albedo_texture = ExtResource("2_6p2dc")
+albedo_texture_force_srgb = true
+uv1_scale = Vector3(0.3, 0.3, 0.3)
+uv1_triplanar = true
+
+[sub_resource type="BoxMesh" id="BoxMesh_ilcil"]
+material = SubResource("StandardMaterial3D_ihfcg")
+size = Vector3(10, 0.5, 20)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ilcil"]
+size = Vector3(10, 0.5, 20)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5hph3"]
+albedo_color = Color(0.5019608, 0.5019608, 0.5019608, 1)
+albedo_texture = ExtResource("3_fmu3g")
+uv1_scale = Vector3(0.3, 0.3, 0.3)
+uv1_triplanar = true
+
+[sub_resource type="QuadMesh" id="QuadMesh_j7kpp"]
+material = SubResource("StandardMaterial3D_5hph3")
+size = Vector2(100, 100)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_rka8t"]
+size = Vector3(100, 0.5, 100)
+
+[node name="Level3" type="Node3D" unique_id=19907214]
+script = ExtResource("1_1jdk1")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=2103755550]
+environment = SubResource("Environment_ihfcg")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1752833254]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="Lantai" type="StaticBody3D" parent="." unique_id=104878947]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Lantai" unique_id=1967228673]
+mesh = SubResource("BoxMesh_ilcil")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Lantai" unique_id=1573256460]
+shape = SubResource("BoxShape3D_ilcil")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Lantai" unique_id=1880042605]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, -1, 0)
+mesh = SubResource("QuadMesh_j7kpp")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="Lantai" unique_id=323877288]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+shape = SubResource("BoxShape3D_rka8t")
+
+[node name="Player" parent="." unique_id=1734976635 instance=ExtResource("4_7ds5r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 9)
+
+[node name="PlayerTarget" parent="." unique_id=1175312276 instance=ExtResource("5_liaj6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.76782227, -9.067993)
+is_moving = true
+move_speed = 5.0
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=1677701280]
+
+[node name="TimeLabel" type="Label" parent="UI" unique_id=1070711382]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -99.0
+offset_top = 11.0
+offset_right = 28.0
+offset_bottom = 45.0
+grow_horizontal = 0
+theme_override_font_sizes/font_size = 24
+text = "60s"
+
+[node name="ScoreLabel" type="Label" parent="UI" unique_id=36402405]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -30.5
+offset_right = 30.5
+offset_bottom = 23.0
+grow_horizontal = 2
+size_flags_vertical = 8
+theme_override_font_sizes/font_size = 32
+text = "Score: 0"
+
+[node name="Kembali" type="Button" parent="UI" unique_id=1286877315]
+offset_left = 7.0
+offset_top = 8.0
+offset_right = 78.0
+offset_bottom = 39.0
+text = "Kembali"
+
+[node name="PanelGameOver" type="Panel" parent="UI" unique_id=1353471629]
+process_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ScoreGO" type="Label" parent="UI/PanelGameOver" unique_id=1974786499]
+layout_mode = 0
+offset_left = 509.0
+offset_top = 226.0
+offset_right = 645.0
+offset_bottom = 276.0
+theme_override_font_sizes/font_size = 32
+text = "Score: 0"
+
+[node name="BoxContainer" type="BoxContainer" parent="UI/PanelGameOver" unique_id=1648941162]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -35.5
+offset_top = -33.0
+offset_right = 35.5
+offset_bottom = 33.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/PanelGameOver/BoxContainer" unique_id=350135160]
+layout_mode = 2
+
+[node name="Kembali" type="Button" parent="UI/PanelGameOver/BoxContainer/VBoxContainer" unique_id=797055312]
+layout_mode = 2
+text = "Kembali"
+
+[node name="Ulangi" type="Button" parent="UI/PanelGameOver/BoxContainer/VBoxContainer" unique_id=1996772616]
+layout_mode = 2
+text = "Ulangi
+"
+
+[node name="GameOverLabel" type="Label" parent="UI/PanelGameOver" unique_id=44035459]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -115.0
+offset_top = -169.0
+offset_right = 113.0
+offset_bottom = -111.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 42
+text = "Game Over"
+
+[node name="GameTimer" type="Timer" parent="." unique_id=942924089]
+wait_time = 60.0
+one_shot = true
+autostart = true
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=993954571]
+stream = ExtResource("6_6p2dc")
+autoplay = true
+
+[connection signal="scored" from="PlayerTarget" to="." method="_on_player_target_scored"]
+[connection signal="pressed" from="UI/Kembali" to="." method="_on_kembali_pressed"]
+[connection signal="pressed" from="UI/PanelGameOver/BoxContainer/VBoxContainer/Kembali" to="." method="_on_kembali_pressed"]
+[connection signal="pressed" from="UI/PanelGameOver/BoxContainer/VBoxContainer/Ulangi" to="." method="_on_ulangi_pressed"]
+[connection signal="timeout" from="GameTimer" to="." method="_on_game_timer_timeout"]

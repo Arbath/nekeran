@@ -11,9 +11,13 @@ config_version=5
 [application]
 
 config/name="Nekeran"
-run/main_scene="uid://drap7fb6ishlb"
+run/main_scene="uid://ba1wgsadyph3"
 config/features=PackedStringArray("4.6", "GL Compatibility")
 config/icon="res://icon.svg"
+
+[autoload]
+
+Global="*uid://cuapxjvnrxgi7"
 
 [display]
 

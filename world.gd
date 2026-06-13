@@ -1,7 +1,8 @@
 extends Node3D
 
 # --- PENGATURAN DINAMIS MULTIPLAYER ---
-@export var jumlah_pemain = 3 
+var jumlah_pemain = 2
+var waktu_permainan =10
 @export var scene_pemain: PackedScene 
 @export var scene_target: PackedScene 
 
@@ -25,7 +26,9 @@ var material_baru = StandardMaterial3D.new() # Ini membuat material kosong baru
 
 func _ready():
 	randomize()
-	
+	jumlah_pemain = Global.jumlah_pemain
+	timer_giliran.wait_time = Global.waktu_giliran
+	waktu_permainan = Global.waktu_permainan
 	# Di 3D, Zona Poin utama biasanya kita letakkan tepat di tengah dunia (0, 0, 0)
 	zona_poin.global_position = Vector3.ZERO
 	
@@ -104,7 +107,7 @@ func _process(_delta):
 	if kelereng_aktif != null:
 		# --- PERUBAHAN 5: Offset Kamera di Udara ---
 		# Kamera diposisikan persis di atas kelereng (Sumbu Y ditambah 15 meter)
-		kamera.global_position = kelereng_aktif.global_position + Vector3(0, 15, 0)
+		kamera.global_position = kelereng_aktif.global_position + Vector3(0, 1, 0)
 		
 	if tunggu_kelereng_berhenti == true:
 		label_waktu.text = "Meluncur..."
@@ -154,12 +157,19 @@ func ganti_giliran():
 	mulai_giliran_baru()
 
 func evaluasi_akhir_giliran():
-	var kelereng_aktif = dapatkan_kelereng_aktif()
-	if kelereng_aktif != null:
-		var benda_di_dalam_zona = zona_poin.get_overlapping_bodies()
-		if kelereng_aktif in benda_di_dalam_zona:
-			hukum_pemain(pemain_sekarang, kelereng_aktif)
-			return 
+	var benda_di_dalam_zona = zona_poin.get_overlapping_bodies()
+	
+	# Iterasi seluruh objek yang terdeteksi di dalam area terlarang
+	for body in benda_di_dalam_zona:
+		# Pastikan objek tersebut adalah kelereng pemain (RigidBody3D dan bukan target_poin)
+		if body is RigidBody3D and not body.is_in_group("target_poin"):
+			var id_terkena = body.get("id_pemain")
+			# Pastikan kelereng memiliki ID valid dan statusnya masih aktif/visible
+			if id_terkena != null and body.visible:
+				hukum_pemain(id_terkena, body)
+				
+	# Setelah semua pengecekan selesai, bersihkan status dan ganti giliran dengan aman
+	tunggu_kelereng_berhenti = false
 	ganti_giliran()
 
 func tambah_skor():
@@ -179,9 +189,6 @@ func hukum_pemain(id, node_kelereng):
 	
 	for i in range(poin_dikembalikan):
 		call_deferred("spawn_target_di_dalam")
-		
-	tunggu_kelereng_berhenti = false
-	ganti_giliran()
 
 func spawn_target_di_dalam():
 	if scene_target != null:
@@ -243,3 +250,7 @@ func _on_area_3d_body_exited(body: Node3D) -> void:
 		tambah_skor()
 		await get_tree().create_timer(0.5).timeout
 		body.queue_free()
+
+
+func _on_game_to_menu_pressed() -> void:
+	get_tree().change_scene_to_file("res://lobby.tscn")

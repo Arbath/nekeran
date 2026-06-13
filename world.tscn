@@ -3,9 +3,21 @@
 [ext_resource type="Script" uid="uid://divyhki3cda2j" path="res://world.gd" id="1_tlwt5"]
 [ext_resource type="PackedScene" uid="uid://bvcsauvr4p7o3" path="res://kelereng_3d.tscn" id="2_tlwt5"]
 [ext_resource type="PackedScene" uid="uid://bregd6hnkj0fc" path="res://kelereng_target_3d.tscn" id="3_aqk2v"]
+[ext_resource type="Texture2D" uid="uid://c377fd2yj1erd" path="res://assets/pasir-halus.png" id="4_aqk2v"]
+[ext_resource type="Texture2D" uid="uid://cy05axx17ki" path="res://assets/rumput-hijau.png" id="5_036b0"]
+[ext_resource type="AudioStream" uid="uid://c008akv6vgc6e" path="res://assets/ForestWolfToram.mp3" id="6_dwbse"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_tlwt5"]
 size = Vector3(30, 1, 30)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_aqk2v"]
+albedo_color = Color(1, 1, 1, 0.1764706)
+albedo_texture = ExtResource("4_aqk2v")
+uv1_scale = Vector3(10, 10, 10)
+uv1_triplanar = true
+
+[sub_resource type="BoxMesh" id="BoxMesh_036b0"]
+material = SubResource("StandardMaterial3D_aqk2v")
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_aqk2v"]
 size = Vector3(29.625, 100, 0.001)
@@ -19,19 +31,39 @@ size = Vector3(1.058, 100, 28.91)
 [sub_resource type="BoxShape3D" id="BoxShape3D_dwbse"]
 size = Vector3(1, 100, 30.765)
 
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_036b0"]
+height = 0.001
+radius = 2.5478516
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_dwbse"]
+top_radius = 2.548
+bottom_radius = 2.548
+height = 1.1
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_dwbse"]
+height = 0.001
+radius = 1000.0
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_036b0"]
-albedo_color = Color(0.6614187, 0.53367746, 0.32636586, 1)
+albedo_texture = ExtResource("5_036b0")
+uv1_scale = Vector3(0.4, 0.4, 0.4)
+uv1_triplanar = true
 
-[sub_resource type="BoxMesh" id="BoxMesh_tlwt5"]
+[sub_resource type="CylinderMesh" id="CylinderMesh_pkg7o"]
 material = SubResource("StandardMaterial3D_036b0")
-
-[sub_resource type="CylinderShape3D" id="CylinderShape3D_aqk2v"]
+top_radius = 1000.0
+bottom_radius = 1000.0
+height = 0.9
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tlwt5"]
+albedo_color = Color(1, 1, 1, 0)
+albedo_texture = ExtResource("5_036b0")
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_tlwt5"]
 material = SubResource("StandardMaterial3D_tlwt5")
 height = 0.1
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_aqk2v"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_tlwt5"]
 font_size = 40
@@ -46,8 +78,10 @@ outline_color = Color(0.105882354, 0.105882354, 0.105882354, 0.8235294)
 sky_material = SubResource("ProceduralSkyMaterial_tlwt5")
 
 [sub_resource type="Environment" id="Environment_036b0"]
-background_mode = 2
+background_energy_multiplier = 0.5
 sky = SubResource("Sky_aqk2v")
+ambient_light_color = Color(0.5019608, 0.5019608, 0.5019608, 1)
+ambient_light_energy = 0.5
 
 [node name="World" type="Node3D" unique_id=1869419765]
 script = ExtResource("1_tlwt5")
@@ -59,6 +93,11 @@ transform = Transform3D(-0.8445337, -5.636912e-09, -0.5355025, -5.8555396e-09, 1
 
 [node name="Lantai" type="CollisionShape3D" parent="Pembatas" unique_id=907476546]
 shape = SubResource("BoxShape3D_tlwt5")
+debug_color = Color(0, 0.5950001, 0.7, 1)
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Pembatas" unique_id=2125556821]
+transform = Transform3D(30.574507, 4.2935056e-10, 0.47985363, -1.3049732e-08, 1, -5.1604196e-09, -0.47975826, 1.6200785e-10, 30.580456, 0, 0, 0)
+mesh = SubResource("BoxMesh_036b0")
 
 [node name="Atas" type="CollisionShape3D" parent="Pembatas" unique_id=1169885071]
 transform = Transform3D(0.99999964, 1.2212453e-15, 0, -7.7937656e-14, 1, -9.769963e-15, 0, 8.881784e-16, 0.99999964, 0.26000023, -1.0658141e-14, 14.216494)
@@ -76,24 +115,36 @@ shape = SubResource("BoxShape3D_036b0")
 debug_color = Color(0.99215686, 0, 0.24313726, 1)
 
 [node name="Kiri" type="CollisionShape3D" parent="Pembatas" unique_id=323626318]
-transform = Transform3D(0.99999976, 1.2212453e-15, -8.940697e-08, -2.8865799e-15, 1, -3.130829e-14, 8.940697e-08, 8.881784e-16, 0.99999976, 15.895018, 9.454377e-08, 0.5143213)
+transform = Transform3D(0.99999976, 1.2212453e-15, -8.940697e-08, -2.8865799e-15, 1, -4.82947e-14, 8.940697e-08, 8.881784e-16, 0.99999976, 15.533482, 9.24053e-08, 0.4976945)
 shape = SubResource("BoxShape3D_dwbse")
 debug_color = Color(0.99607843, 0, 0.22352941, 1)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Pembatas" unique_id=1563248373]
-transform = Transform3D(33, 0, 0, 0, 0.5, 0, 0, 0, 33, 0, 0, 0)
-mesh = SubResource("BoxMesh_tlwt5")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Pembatas" unique_id=1783282240]
+transform = Transform3D(0.99999976, 1.2212453e-15, -8.940697e-08, -2.8865799e-15, 1, -1.5987212e-14, 8.940697e-08, 8.881784e-16, 0.99999976, 0, 0, 0)
+shape = SubResource("CylinderShape3D_036b0")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Pembatas" unique_id=894584274]
+mesh = SubResource("CylinderMesh_dwbse")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="Pembatas" unique_id=1359559004]
+transform = Transform3D(0.99999976, 1.2212453e-15, -8.940697e-08, -2.8865799e-15, 1, -3.663736e-15, 8.940697e-08, 8.881784e-16, 0.99999976, 3.330669e-16, 0.9995, 4.440892e-16)
+shape = SubResource("CylinderShape3D_dwbse")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Pembatas" unique_id=1852591633]
+transform = Transform3D(0.99999994, 3.330669e-16, -2.9802322e-08, -6.661338e-16, 1, -3.330669e-16, 2.9802322e-08, 2.220446e-16, 0.99999994, -0.05253238, -2.005898e-10, 0.082848094)
+mesh = SubResource("CylinderMesh_pkg7o")
 
 [node name="Area3D" type="Area3D" parent="." unique_id=149165685]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Area3D" unique_id=2028645532]
+transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 0, 0, 0)
+visible = false
+mesh = SubResource("CylinderMesh_tlwt5")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1820970966]
 transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 0, 0, 0)
 shape = SubResource("CylinderShape3D_aqk2v")
 debug_color = Color(0, 0.65, 0.2816667, 1)
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Area3D" unique_id=2028645532]
-transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 0, 0, 0)
-mesh = SubResource("CylinderMesh_tlwt5")
 
 [node name="TurnTimer" type="Timer" parent="." unique_id=1980459238]
 wait_time = 10.0
@@ -143,10 +194,10 @@ value = 1.0
 anchors_preset = -1
 anchor_right = 0.14756945
 anchor_bottom = 0.22222222
-offset_left = 7.0
-offset_top = 2.0
-offset_right = 7.0
-offset_bottom = 2.0
+offset_left = 958.0
+offset_top = 12.0
+offset_right = 958.0
+offset_bottom = 12.0
 label_settings = SubResource("LabelSettings_aqk2v")
 metadata/_edit_use_anchors_ = true
 
@@ -154,7 +205,7 @@ metadata/_edit_use_anchors_ = true
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 15, 0)
 projection = 1
 current = true
-size = 49.112
+size = 15.0
 near = 0.001
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1504599741]
@@ -166,6 +217,19 @@ shadow_reverse_cull_face = true
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1219178901]
 environment = SubResource("Environment_036b0")
 
+[node name="GameToMenu" type="Button" parent="." unique_id=390372662]
+offset_left = 18.0
+offset_top = 15.0
+offset_right = 73.0
+offset_bottom = 50.0
+text = "Kembali"
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1030645394]
+stream = ExtResource("6_dwbse")
+autoplay = true
+parameters/looping = true
+
 [connection signal="body_exited" from="Area3D" to="." method="_on_area_3d_body_exited"]
 [connection signal="timeout" from="TurnTimer" to="." method="_on_turn_timer_timeout"]
 [connection signal="value_changed" from="CanvasLayer/VSlider" to="." method="_on_v_slider_value_changed"]
+[connection signal="pressed" from="GameToMenu" to="." method="_on_game_to_menu_pressed"]

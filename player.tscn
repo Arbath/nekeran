@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://ch5vln2j32s41"]
+
+[ext_resource type="Script" uid="uid://dc234da6d2bpr" path="res://player.gd" id="1_onrkg"]
+[ext_resource type="Script" uid="uid://cffhliyfea0xy" path="res://camera_3d.gd" id="2_onrkg"]
+[ext_resource type="Texture2D" uid="uid://ct7we7w1hh557" path="res://assets/panah.png" id="3_i3pqv"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4flbx"]
+albedo_color = Color(1, 0.19, 0.19, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_4flbx"]
+material = SubResource("StandardMaterial3D_4flbx")
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_onrkg"]
+radius = 0.506388
+
+[node name="Player" type="RigidBody3D" unique_id=1734976635]
+linear_damp = 2.0
+script = ExtResource("1_onrkg")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1323806943]
+mesh = SubResource("SphereMesh_4flbx")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1677560134]
+shape = SubResource("SphereShape3D_onrkg")
+
+[node name="SpringArm3D" type="SpringArm3D" parent="." unique_id=951282399]
+
+[node name="Camera3D" type="Camera3D" parent="SpringArm3D" unique_id=445736758]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.06732178, 1.5283813, 2.7026367)
+current = true
+fov = 71.690575
+script = ExtResource("2_onrkg")
+
+[node name="AimPivot" type="Node3D" parent="." unique_id=765767473]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1)
+
+[node name="Arrow" type="Sprite3D" parent="AimPivot" unique_id=1707044894]
+transform = Transform3D(-4.3711387e-10, -0.01, -4.3711387e-10, 0, -4.3711387e-10, 0.01, -0.01, 4.3711387e-10, 1.9106855e-17, 0, 0.5, 0)
+pixel_size = 0.1
+texture = ExtResource("3_i3pqv")

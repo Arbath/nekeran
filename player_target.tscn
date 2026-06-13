@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://o21eevuis5n"]
+
+[ext_resource type="Texture2D" uid="uid://dnmafv4s0vqul" path="res://export/Nekeran.icon.png" id="1_oxy8n"]
+[ext_resource type="Script" uid="uid://b61c0emsmnaqq" path="res://player_target.gd" id="1_ywrnl"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ywrnl"]
+albedo_texture = ExtResource("1_oxy8n")
+
+[sub_resource type="SphereMesh" id="SphereMesh_fyxmu"]
+material = SubResource("StandardMaterial3D_ywrnl")
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_ywrnl"]
+
+[node name="PlayerTarget" type="RigidBody3D" unique_id=1175312276]
+contact_monitor = true
+max_contacts_reported = 1
+script = ExtResource("1_ywrnl")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1315467936]
+mesh = SubResource("SphereMesh_fyxmu")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=310476008]
+shape = SubResource("SphereShape3D_ywrnl")

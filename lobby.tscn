@@ -1,0 +1,338 @@
+[gd_scene format=3 uid="uid://ba1wgsadyph3"]
+
+[ext_resource type="Script" uid="uid://2fpg83ea2byi" path="res://lobby.gd" id="1_ll2xe"]
+[ext_resource type="Texture2D" uid="uid://dcqmftkpj2x1d" path="res://assets/lobby.png" id="2_xrgmn"]
+[ext_resource type="AudioStream" uid="uid://byibs0wwxhgmp" path="res://assets/PeligroLandfillToram.mp3" id="3_2wvic"]
+
+[node name="Lobby" type="Control" unique_id=725749891]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ll2xe")
+
+[node name="ColorRect" type="TextureRect" parent="." unique_id=1452103853]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -10.671068
+offset_top = -10.0
+offset_right = 21.118652
+offset_bottom = 12.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.99736553, 1)
+texture = ExtResource("2_xrgmn")
+expand_mode = 3
+
+[node name="Setup" type="Panel" parent="." unique_id=1419253689]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="SetupLobby" type="VBoxContainer" parent="Setup" unique_id=1025861239]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -108.0
+offset_top = -101.0
+offset_right = 108.0
+offset_bottom = 101.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="Setup/SetupLobby" unique_id=769453390]
+layout_mode = 2
+text = "NEKERAN"
+horizontal_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Setup/SetupLobby" unique_id=421490912]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Setup/SetupLobby/HBoxContainer" unique_id=384372252]
+layout_mode = 2
+text = "Jumlah Pemain     :  "
+
+[node name="InputPemain" type="SpinBox" parent="Setup/SetupLobby/HBoxContainer" unique_id=731430821]
+layout_mode = 2
+min_value = 2.0
+max_value = 10.0
+value = 2.0
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="Setup/SetupLobby" unique_id=1209076008]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Setup/SetupLobby/HBoxContainer2" unique_id=1411181049]
+layout_mode = 2
+text = "waktu giliran         :  "
+
+[node name="WaktuGiliran" type="SpinBox" parent="Setup/SetupLobby/HBoxContainer2" unique_id=1102153375]
+layout_mode = 2
+min_value = 10.0
+value = 10.0
+
+[node name="Label2" type="Label" parent="Setup/SetupLobby/HBoxContainer2" unique_id=109593101]
+modulate = Color(1, 1, 1, 0.78431374)
+layout_mode = 2
+text = " detik"
+
+[node name="HBoxContainer3" type="HBoxContainer" parent="Setup/SetupLobby" unique_id=1417408962]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Setup/SetupLobby/HBoxContainer3" unique_id=422140224]
+layout_mode = 2
+text = "waktu permainan : "
+
+[node name="WaktuPermainan" type="SpinBox" parent="Setup/SetupLobby/HBoxContainer3" unique_id=1039135808]
+layout_mode = 2
+min_value = 10.0
+value = 10.0
+
+[node name="Label2" type="Label" parent="Setup/SetupLobby/HBoxContainer3" unique_id=1242466006]
+modulate = Color(1, 1, 1, 0.78431374)
+layout_mode = 2
+text = " menit"
+
+[node name="BuatRoom" type="Button" parent="Setup/SetupLobby" unique_id=752485988]
+layout_mode = 2
+text = "Buat Lobby"
+
+[node name="KodeRoom" type="Label" parent="Setup/SetupLobby" unique_id=353325917]
+layout_mode = 2
+text = "KODE ROOM"
+
+[node name="TombolMulai" type="Button" parent="Setup/SetupLobby" unique_id=1554163996]
+layout_mode = 2
+text = "Mulai"
+
+[node name="KembaliMenu" type="Button" parent="Setup" unique_id=1347848196]
+layout_mode = 0
+offset_left = 21.0
+offset_top = 20.0
+offset_right = 118.0
+offset_bottom = 64.0
+text = "Kembali"
+
+[node name="MainMenu" type="Panel" parent="." unique_id=731611500]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Join" type="Button" parent="MainMenu" unique_id=436468063]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -139.0
+offset_top = -73.0
+offset_right = -43.0
+offset_bottom = -34.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "Join"
+
+[node name="Nickname" type="Button" parent="MainMenu" unique_id=1384808035]
+layout_mode = 0
+offset_left = 105.0
+offset_top = 224.0
+offset_right = 192.0
+offset_bottom = 255.0
+text = "Nickname"
+
+[node name="Buat Lobby" type="Button" parent="MainMenu" unique_id=247870807]
+layout_mode = 0
+offset_left = 102.0
+offset_top = 406.0
+offset_right = 198.0
+offset_bottom = 437.0
+text = "Buat Lobby
+"
+
+[node name="Level" type="Button" parent="MainMenu" unique_id=908099722]
+layout_mode = 0
+offset_left = 104.0
+offset_top = 276.0
+offset_right = 191.0
+offset_bottom = 307.0
+text = "Level 1"
+
+[node name="Level2" type="Button" parent="MainMenu" unique_id=2042675435]
+layout_mode = 0
+offset_left = 103.0
+offset_top = 322.0
+offset_right = 190.0
+offset_bottom = 353.0
+text = "Level 2
+"
+
+[node name="Level3" type="Button" parent="MainMenu" unique_id=399602632]
+layout_mode = 0
+offset_left = 105.0
+offset_top = 363.0
+offset_right = 192.0
+offset_bottom = 394.0
+text = "Level 3
+"
+
+[node name="Nickname" type="Panel" parent="." unique_id=619303484]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Nickname" unique_id=1073113801]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -89.5
+offset_top = -29.0
+offset_right = 210.5
+offset_bottom = 29.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="Nickname/VBoxContainer" unique_id=2146106831]
+layout_mode = 2
+text = "Atur Nickname Pemain
+"
+horizontal_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Nickname/VBoxContainer" unique_id=1376735320]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Nickname/VBoxContainer/HBoxContainer" unique_id=633622977]
+layout_mode = 2
+text = "Nickname: "
+
+[node name="LineEdit" type="LineEdit" parent="Nickname/VBoxContainer/HBoxContainer" unique_id=602571669]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="KembaliMenu" type="Button" parent="Nickname" unique_id=373506993]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 117.0
+offset_bottom = 64.0
+text = "Kembali"
+
+[node name="Simpan" type="Button" parent="Nickname" unique_id=1186973078]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -139.0
+offset_top = -73.0
+offset_right = -43.0
+offset_bottom = -34.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "Simpan"
+
+[node name="Join" type="Panel" parent="." unique_id=282648963]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Join" unique_id=2119491694]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -71.5
+offset_top = -38.0
+offset_right = 228.5
+offset_bottom = 52.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="Join/VBoxContainer" unique_id=1017288610]
+layout_mode = 2
+text = "Join Lobby Pemain
+"
+horizontal_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Join/VBoxContainer" unique_id=904932508]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Label" type="Label" parent="Join/VBoxContainer/HBoxContainer" unique_id=101497646]
+layout_mode = 2
+text = "Code: "
+vertical_alignment = 1
+
+[node name="InputCodeJoin" type="LineEdit" parent="Join/VBoxContainer/HBoxContainer" unique_id=1256227291]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.0
+
+[node name="KembaliMenu" type="Button" parent="Join" unique_id=552036527]
+layout_mode = 0
+offset_left = 21.0
+offset_top = 20.0
+offset_right = 118.0
+offset_bottom = 64.0
+text = "Kembali"
+
+[node name="Join" type="Button" parent="Join" unique_id=206109582]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -139.0
+offset_top = -73.0
+offset_right = -43.0
+offset_bottom = -34.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "Join"
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1585085016]
+stream = ExtResource("3_2wvic")
+autoplay = true
+parameters/looping = true
+
+[connection signal="pressed" from="Setup/SetupLobby/BuatRoom" to="." method="_on_buat_room_pressed"]
+[connection signal="pressed" from="Setup/SetupLobby/TombolMulai" to="." method="_on_tombol_mulai_pressed"]
+[connection signal="pressed" from="Setup/KembaliMenu" to="." method="_on_kembali_menu_pressed"]
+[connection signal="pressed" from="MainMenu/Join" to="." method="_on_join_pressed"]
+[connection signal="pressed" from="MainMenu/Nickname" to="." method="_on_nickname_pressed"]
+[connection signal="pressed" from="MainMenu/Buat Lobby" to="." method="_on_buat_lobby_pressed"]
+[connection signal="pressed" from="MainMenu/Level" to="." method="_on_level_pressed"]
+[connection signal="pressed" from="MainMenu/Level2" to="." method="_on_level_2_pressed"]
+[connection signal="pressed" from="MainMenu/Level3" to="." method="_on_level_3_pressed"]
+[connection signal="pressed" from="Nickname/KembaliMenu" to="." method="_on_kembali_menu_pressed"]
+[connection signal="pressed" from="Nickname/Simpan" to="." method="_on_simpan_pressed"]
+[connection signal="text_changed" from="Join/VBoxContainer/HBoxContainer/InputCodeJoin" to="." method="_on_input_code_join_text_changed"]
+[connection signal="pressed" from="Join/KembaliMenu" to="." method="_on_kembali_menu_pressed"]
+[connection signal="pressed" from="Join/Join" to="." method="_on_join_pressed"]
