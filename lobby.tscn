@@ -1,8 +1,14 @@
 [gd_scene format=3 uid="uid://ba1wgsadyph3"]
 
 [ext_resource type="Script" uid="uid://2fpg83ea2byi" path="res://lobby.gd" id="1_ll2xe"]
-[ext_resource type="Texture2D" uid="uid://dcqmftkpj2x1d" path="res://assets/lobby.png" id="2_xrgmn"]
+[ext_resource type="Texture2D" uid="uid://csbw55rpsbat7" path="res://assets/nekeran.png" id="2_gm5bj"]
 [ext_resource type="AudioStream" uid="uid://byibs0wwxhgmp" path="res://assets/PeligroLandfillToram.mp3" id="3_2wvic"]
+[ext_resource type="Texture2D" uid="uid://cw8wiy43enrpc" path="res://assets/koleksii.png" id="4_tftiq"]
+[ext_resource type="Texture2D" uid="uid://d2x3cit36yjxr" path="res://assets/peringkat.png" id="5_1gg6n"]
+[ext_resource type="Texture2D" uid="uid://brvs6whwabvj5" path="res://assets/poin.png" id="6_ein8w"]
+[ext_resource type="Texture2D" uid="uid://d4n4dw137ryqm" path="res://assets/koin.png" id="7_gm5bj"]
+[ext_resource type="Texture2D" uid="uid://qnkc8u3w83v8" path="res://assets/profil.png" id="8_g30ku"]
+[ext_resource type="Texture2D" uid="uid://cmt1cg5h60mb8" path="res://assets/gear.png" id="9_gm5bj"]
 
 [node name="Lobby" type="Control" unique_id=725749891]
 layout_mode = 3
@@ -13,7 +19,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_ll2xe")
 
-[node name="ColorRect" type="TextureRect" parent="." unique_id=1452103853]
+[node name="Background" type="TextureRect" parent="." unique_id=1452103853]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -25,10 +31,11 @@ offset_bottom = 12.0
 grow_horizontal = 2
 grow_vertical = 2
 scale = Vector2(0.99736553, 1)
-texture = ExtResource("2_xrgmn")
+texture = ExtResource("2_gm5bj")
 expand_mode = 3
 
 [node name="Setup" type="Panel" parent="." unique_id=1419253689]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -123,6 +130,7 @@ offset_bottom = 64.0
 text = "Kembali"
 
 [node name="MainMenu" type="Panel" parent="." unique_id=731611500]
+self_modulate = Color(1, 1, 1, 0.2901961)
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -143,7 +151,7 @@ offset_right = -43.0
 offset_bottom = -34.0
 grow_horizontal = 0
 grow_vertical = 0
-text = "Join"
+text = "Match"
 
 [node name="Nickname" type="Button" parent="MainMenu" unique_id=1384808035]
 layout_mode = 0
@@ -151,42 +159,45 @@ offset_left = 105.0
 offset_top = 224.0
 offset_right = 192.0
 offset_bottom = 255.0
+theme_override_font_sizes/font_size = 24
 text = "Nickname"
 
 [node name="Buat Lobby" type="Button" parent="MainMenu" unique_id=247870807]
 layout_mode = 0
-offset_left = 102.0
-offset_top = 406.0
-offset_right = 198.0
-offset_bottom = 437.0
+offset_left = 106.0
+offset_top = 442.0
+offset_right = 246.0
+offset_bottom = 484.0
+theme_override_font_sizes/font_size = 24
 text = "Buat Lobby
 "
 
 [node name="Level" type="Button" parent="MainMenu" unique_id=908099722]
 layout_mode = 0
-offset_left = 104.0
-offset_top = 276.0
-offset_right = 191.0
-offset_bottom = 307.0
-text = "Level 1"
-
-[node name="Level2" type="Button" parent="MainMenu" unique_id=2042675435]
-layout_mode = 0
-offset_left = 103.0
-offset_top = 322.0
-offset_right = 190.0
-offset_bottom = 353.0
-text = "Level 2
-"
-
-[node name="Level3" type="Button" parent="MainMenu" unique_id=399602632]
-layout_mode = 0
 offset_left = 105.0
-offset_top = 363.0
-offset_right = 192.0
-offset_bottom = 394.0
-text = "Level 3
-"
+offset_top = 282.0
+offset_right = 229.0
+offset_bottom = 324.0
+theme_override_font_sizes/font_size = 24
+text = "Pilih Level"
+
+[node name="Koleksi" type="Button" parent="MainMenu" unique_id=1427428239]
+layout_mode = 0
+offset_left = 106.0
+offset_top = 332.0
+offset_right = 230.0
+offset_bottom = 374.0
+theme_override_font_sizes/font_size = 24
+text = "Koleksi"
+
+[node name="Peringkat" type="Button" parent="MainMenu" unique_id=716552776]
+layout_mode = 0
+offset_left = 107.0
+offset_top = 382.0
+offset_right = 231.0
+offset_bottom = 424.0
+theme_override_font_sizes/font_size = 24
+text = "Peringkat"
 
 [node name="Nickname" type="Panel" parent="." unique_id=619303484]
 visible = false
@@ -227,6 +238,7 @@ text = "Nickname: "
 [node name="LineEdit" type="LineEdit" parent="Nickname/VBoxContainer/HBoxContainer" unique_id=602571669]
 layout_mode = 2
 size_flags_horizontal = 3
+text = "MarbleMaster"
 
 [node name="KembaliMenu" type="Button" parent="Nickname" unique_id=373506993]
 layout_mode = 0
@@ -317,10 +329,284 @@ grow_horizontal = 0
 grow_vertical = 0
 text = "Join"
 
+[node name="Level" type="Panel" parent="." unique_id=1092098429]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ScrollContainer" type="ScrollContainer" parent="Level" unique_id=353259416]
+custom_minimum_size = Vector2(1000, 300)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+vertical_scroll_mode = 0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Level/ScrollContainer" unique_id=967797038]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="1" type="Button" parent="Level/ScrollContainer/HBoxContainer" unique_id=1477073168]
+custom_minimum_size = Vector2(300, 300)
+layout_mode = 2
+theme_override_font_sizes/font_size = 200
+text = "1"
+
+[node name="2" type="Button" parent="Level/ScrollContainer/HBoxContainer" unique_id=2042675435]
+custom_minimum_size = Vector2(300, 300)
+layout_mode = 2
+theme_override_font_sizes/font_size = 200
+text = "2"
+
+[node name="3" type="Button" parent="Level/ScrollContainer/HBoxContainer" unique_id=399602632]
+custom_minimum_size = Vector2(300, 300)
+layout_mode = 2
+theme_override_font_sizes/font_size = 200
+text = "3"
+
+[node name="4" type="Button" parent="Level/ScrollContainer/HBoxContainer" unique_id=99500641]
+custom_minimum_size = Vector2(300, 300)
+layout_mode = 2
+theme_override_font_sizes/font_size = 200
+text = "4"
+
+[node name="5" type="Button" parent="Level/ScrollContainer/HBoxContainer" unique_id=110565127]
+custom_minimum_size = Vector2(300, 300)
+layout_mode = 2
+theme_override_font_sizes/font_size = 200
+text = "5"
+
+[node name="6" type="Button" parent="Level/ScrollContainer/HBoxContainer" unique_id=1579018229]
+custom_minimum_size = Vector2(300, 300)
+layout_mode = 2
+theme_override_font_sizes/font_size = 200
+text = "6"
+
+[node name="7" type="Button" parent="Level/ScrollContainer/HBoxContainer" unique_id=1588827241]
+custom_minimum_size = Vector2(300, 300)
+layout_mode = 2
+theme_override_font_sizes/font_size = 200
+text = "7"
+
+[node name="8" type="Button" parent="Level/ScrollContainer/HBoxContainer" unique_id=432224692]
+custom_minimum_size = Vector2(300, 300)
+layout_mode = 2
+theme_override_font_sizes/font_size = 200
+text = "8"
+
+[node name="9" type="Button" parent="Level/ScrollContainer/HBoxContainer" unique_id=938217782]
+custom_minimum_size = Vector2(300, 300)
+layout_mode = 2
+theme_override_font_sizes/font_size = 200
+text = "9"
+
+[node name="10" type="Button" parent="Level/ScrollContainer/HBoxContainer" unique_id=1491441965]
+custom_minimum_size = Vector2(300, 300)
+layout_mode = 2
+theme_override_font_sizes/font_size = 200
+text = "10"
+
+[node name="KembaliMenu" type="Button" parent="Level" unique_id=426606621]
+layout_mode = 0
+offset_left = 21.0
+offset_top = 20.0
+offset_right = 118.0
+offset_bottom = 64.0
+text = "Kembali"
+
+[node name="LevelLabel" type="Label" parent="Level" unique_id=666503814]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -82.0
+offset_top = 51.0
+offset_right = 74.0
+offset_bottom = 96.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 32
+text = "Pilih Level"
+
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1585085016]
 stream = ExtResource("3_2wvic")
 autoplay = true
 parameters/looping = true
+
+[node name="Koleksi" type="Panel" parent="." unique_id=189826767]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="KembaliMenu" type="Button" parent="Koleksi" unique_id=1629250339]
+layout_mode = 0
+offset_left = 21.0
+offset_top = 20.0
+offset_right = 118.0
+offset_bottom = 64.0
+text = "Kembali"
+
+[node name="ScrollContainer" type="ScrollContainer" parent="Koleksi" unique_id=996389002]
+custom_minimum_size = Vector2(50, 100)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -381.0
+offset_top = -239.0
+offset_right = 375.0
+offset_bottom = 254.0
+grow_horizontal = 2
+grow_vertical = 2
+horizontal_scroll_mode = 0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Koleksi/ScrollContainer" unique_id=669220846]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="Koleksi/ScrollContainer/VBoxContainer" unique_id=1395641025]
+layout_mode = 2
+texture = ExtResource("4_tftiq")
+
+[node name="Label" type="Label" parent="Koleksi" unique_id=1769257984]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -57.0
+offset_top = 18.0
+offset_right = 53.0
+offset_bottom = 63.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 32
+text = "Koleksi"
+
+[node name="Peringkat" type="Panel" parent="." unique_id=1847428021]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="KembaliMenu" type="Button" parent="Peringkat" unique_id=652648186]
+layout_mode = 0
+offset_left = 21.0
+offset_top = 20.0
+offset_right = 118.0
+offset_bottom = 64.0
+text = "Kembali"
+
+[node name="ScrollContainer" type="ScrollContainer" parent="Peringkat" unique_id=780884719]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -381.5
+offset_top = -239.0
+offset_right = 381.5
+offset_bottom = 260.0
+grow_horizontal = 2
+grow_vertical = 2
+horizontal_scroll_mode = 0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Peringkat/ScrollContainer" unique_id=569565546]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="Peringkat/ScrollContainer/VBoxContainer" unique_id=1871469641]
+layout_mode = 2
+texture = ExtResource("5_1gg6n")
+
+[node name="Label" type="Label" parent="Peringkat" unique_id=965608047]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -57.0
+offset_top = 18.0
+offset_right = 53.0
+offset_bottom = 63.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 32
+text = "Peringkat"
+
+[node name="User" type="Panel" parent="." unique_id=290987192]
+layout_mode = 0
+offset_right = 1178.0
+offset_bottom = 48.0
+
+[node name="TextureRect" type="TextureRect" parent="User" unique_id=2112739651]
+layout_mode = 0
+offset_left = 1033.0
+offset_top = 5.0
+offset_right = 1138.0
+offset_bottom = 39.0
+texture = ExtResource("6_ein8w")
+expand_mode = 1
+
+[node name="TextureRect2" type="TextureRect" parent="User" unique_id=927015690]
+layout_mode = 0
+offset_left = 900.0
+offset_top = 4.0
+offset_right = 1005.0
+offset_bottom = 38.0
+texture = ExtResource("7_gm5bj")
+expand_mode = 1
+
+[node name="ColorRect2" type="ColorRect" parent="User" unique_id=1307141701]
+layout_mode = 0
+offset_right = 248.0
+offset_bottom = 49.0
+color = Color(0.3060295, 0.3060295, 0.3060295, 0.44313726)
+
+[node name="Label" type="Label" parent="User" unique_id=1553714331]
+layout_mode = 0
+offset_left = 65.0
+offset_top = 9.0
+offset_right = 235.0
+offset_bottom = 43.0
+theme_override_colors/font_outline_color = Color(0.99866664, 1, 0.99, 1)
+theme_override_constants/shadow_offset_x = 5
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 24
+text = "MarbleMaster"
+
+[node name="TextureRect3" type="TextureRect" parent="User" unique_id=1164566481]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 3.0
+offset_right = 65.0
+offset_bottom = 44.0
+texture = ExtResource("8_g30ku")
+expand_mode = 1
+
+[node name="TextureRect4" type="TextureRect" parent="User" unique_id=44805490]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = 1071.0
+offset_top = 3.0
+offset_right = 1111.0
+offset_bottom = 43.0
+grow_horizontal = 0
+texture = ExtResource("9_gm5bj")
+expand_mode = 1
 
 [connection signal="pressed" from="Setup/SetupLobby/BuatRoom" to="." method="_on_buat_room_pressed"]
 [connection signal="pressed" from="Setup/SetupLobby/TombolMulai" to="." method="_on_tombol_mulai_pressed"]
@@ -329,10 +615,13 @@ parameters/looping = true
 [connection signal="pressed" from="MainMenu/Nickname" to="." method="_on_nickname_pressed"]
 [connection signal="pressed" from="MainMenu/Buat Lobby" to="." method="_on_buat_lobby_pressed"]
 [connection signal="pressed" from="MainMenu/Level" to="." method="_on_level_pressed"]
-[connection signal="pressed" from="MainMenu/Level2" to="." method="_on_level_2_pressed"]
-[connection signal="pressed" from="MainMenu/Level3" to="." method="_on_level_3_pressed"]
+[connection signal="pressed" from="MainMenu/Koleksi" to="." method="_on_koleksi_pressed"]
+[connection signal="pressed" from="MainMenu/Peringkat" to="." method="_on_peringkat_pressed"]
 [connection signal="pressed" from="Nickname/KembaliMenu" to="." method="_on_kembali_menu_pressed"]
 [connection signal="pressed" from="Nickname/Simpan" to="." method="_on_simpan_pressed"]
 [connection signal="text_changed" from="Join/VBoxContainer/HBoxContainer/InputCodeJoin" to="." method="_on_input_code_join_text_changed"]
 [connection signal="pressed" from="Join/KembaliMenu" to="." method="_on_kembali_menu_pressed"]
 [connection signal="pressed" from="Join/Join" to="." method="_on_join_pressed"]
+[connection signal="pressed" from="Level/KembaliMenu" to="." method="_on_kembali_menu_pressed"]
+[connection signal="pressed" from="Koleksi/KembaliMenu" to="." method="_on_kembali_menu_pressed"]
+[connection signal="pressed" from="Peringkat/KembaliMenu" to="." method="_on_kembali_menu_pressed"]

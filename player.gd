@@ -1,82 +1,118 @@
 extends RigidBody3D
+signal posisi_direset
 
-@export var max_power: float = 100
-@export var power_multiplier: float = 5.0 
-
-var is_dragging: bool = false
-var drag_start_pos: Vector2 = Vector2.ZERO
-var drag_current_pos: Vector2 = Vector2.ZERO
-var start_position: Vector3 = Vector3.ZERO
-var is_respawning: bool = false
+@export var max_power: float = 100.0
 @export var fall_limit_y: float = -0.1 
 
-# BANNER BARU: Mencegah input & mendeteksi kapan kelereng sedang meluncur
+var start_position: Vector3 = Vector3.ZERO
+var is_respawning: bool = false
 var shot_fired: bool = false
+var is_dragging: bool = false
+
+# --- VARIABEL JOYSTICK BARU ---
+var joystick_vector: Vector2 = Vector2.ZERO
+var max_joystick_radius: float = 50.0 # Sesuaikan dengan ukuran jari-jari AnalogRing kamu
 
 @onready var aim_pivot = $AimPivot
 @onready var arrow = $AimPivot/Arrow
+
+# Referensi ke UI Analog dan Power Bar
+@onready var analog_ring = $PlayerUI/AnalogRing
+@onready var analog_knob = $PlayerUI/AnalogRing/AnalogKnob
+@onready var power_bar = $PlayerUI/PowerBar
 
 func _ready():
 	aim_pivot.set_as_top_level(true)
 	arrow.visible = false
 	start_position = global_position
+	
+	# Atur tampilan UI ke posisi awal
+	reset_joystick()
 
 func _input(event):
-	# JIKA SEDANG RESPAWN ATAU KELERENG LAGI MELUNCUR, KUNCI INPUTNYA
 	if is_respawning or shot_fired: return
 	
 	if event is InputEventScreenTouch or event is InputEventMouseButton:
-		if event.position.x > get_viewport().get_visible_rect().size.x / 2.0:
-			if event.pressed:
+		# Menentukan titik tengah Analog Ring di layar
+		var ring_center = analog_ring.global_position + (analog_ring.size / 2.0)
+		
+		if event.pressed:
+			# Mengecek apakah pemain menyentuh area dekat Analog
+			if event.position.distance_to(ring_center) <= max_joystick_radius * 2.0:
 				is_dragging = true
-				drag_start_pos = event.position
 				arrow.visible = true
-			else:
-				if is_dragging:
-					is_dragging = false
-					arrow.visible = false
-					shoot_marble()
-	
+		else:
+			# Saat dilepas
+			if is_dragging:
+				is_dragging = false
+				arrow.visible = false
+				shoot_marble()
+				reset_joystick()
+				
 	if is_dragging and (event is InputEventScreenDrag or event is InputEventMouseMotion):
-		drag_current_pos = event.position
+		var ring_center = analog_ring.global_position + (analog_ring.size / 2.0)
+		
+		# Arah tarikan dari tengah Ring ke jari pemain
+		var dir = event.position - ring_center
+		
+		# Kunci posisi Knob agar tidak keluar dari batas lingkaran
+		if dir.length() > max_joystick_radius:
+			dir = dir.normalized() * max_joystick_radius
+			
+		# Pindahkan Knob secara visual mengikuti jari
+		analog_knob.global_position = ring_center + dir - (analog_knob.size / 2.0)
+		
+		# Hitung nilai tarikan dalam bentuk persentase (0.0 sampai 1.0)
+		joystick_vector = dir / max_joystick_radius
+		
+		# Isi Power Bar sesuai kekuatan tarikan (dikali 100 karena ProgressBar maksimal 100)
+		power_bar.value = joystick_vector.length() * 100.0
+
+func reset_joystick():
+	# Mengembalikan analog dan bar ke posisi nol
+	joystick_vector = Vector2.ZERO
+	power_bar.value = 0
+	if analog_ring and analog_knob:
+		analog_knob.position = (analog_ring.size / 2.0) - (analog_knob.size / 2.0)
 
 func _physics_process(_delta):
+	# AimPivot selalu mengikuti posisi kelereng
 	aim_pivot.global_position = global_position
 	
 	if is_dragging:
-		var drag_vector = drag_start_pos - drag_current_pos
-		var aim_dir = Vector3(drag_vector.x, 0, drag_vector.y)
+		var aim_dir = Vector3(-joystick_vector.x, 0, -joystick_vector.y)
 		
-		if aim_dir.length() > 0.1:
+		# Jika analog ditarik sedikit saja
+		if aim_dir.length() > 0.05:
+			# Putar AimPivot (dan panah di atasnya) menghadap arah bidikan
 			aim_pivot.look_at(aim_pivot.global_position + aim_dir, Vector3.UP)
-			var pull_length = clamp(aim_dir.length() * power_multiplier, 0, max_power)
-			arrow.scale.z = max(pull_length / 5.0, 0.5)
 			
-	# 1. KONDISI RESET JIKA MASUK JURANG
+			# KITA HAPUS SEMUA KODE SCALE DI SINI
+			# Panah sekarang ukurannya tetap, hanya berputar mengikuti analog
+			
+	# Reset jika masuk jurang
 	if global_position.y < fall_limit_y and not is_respawning:
 		reset_player_position()
 		
-	# 2. KONDISI RESET JIKA KELERENG SUDAH BERHENTI DI ATAS LANTAI
+	# Reset jika kelereng sudah berhenti
 	if shot_fired and not is_respawning:
-		# linear_velocity.length() adalah kecepatan mutlak kelereng.
-		# Jika di bawah 0.15, artinya kelereng sudah hampir diam/berhenti menggelinding.
 		if linear_velocity.length() < 0.15:
 			reset_player_position()
 
 func shoot_marble():
-	var drag_vector = drag_start_pos - drag_current_pos
-	var aim_dir = Vector3(drag_vector.x, 0, drag_vector.y)
-	var power = clamp(aim_dir.length() * power_multiplier, 0, max_power)
+	# DIBALIK (-): Kekuatan dorong berlawanan dengan arah tarikan analog
+	var aim_dir = Vector3(-joystick_vector.x, 0, -joystick_vector.y)
+	
+	# Karena aim_dir maksimal adalah 1.0, kita tinggal kalikan dengan max_power
+	var power = aim_dir.length() * max_power
 	
 	if power > 1.0:
 		apply_central_impulse(aim_dir.normalized() * power)
-		
-		# Panggil fungsi untuk mulai mengawasi pergerakan kelereng
 		start_tracking_shot()
 
 func start_tracking_shot():
 	# JEDA LOGIKA: Berikan waktu 0.5 detik agar kelereng sempat meluncur dulu.
-	# Jika tidak diberi jeda, program akan langsung mendeteksi kelereng "diam" 
+	# Jika tidak diberi jeda, program akan langsung mendeteksi kelereng "diam" 
 	# pada frame yang sama saat disentil sebelum fisika sempat berjalan.
 	await get_tree().create_timer(0.5).timeout
 	
@@ -90,11 +126,12 @@ func reset_player_position():
 	
 	linear_velocity = Vector3.ZERO
 	angular_velocity = Vector3.ZERO
-	freeze = true 
+	freeze = true
 	
 	await get_tree().create_timer(1.0).timeout
 	
 	global_position = start_position + Vector3(0, 0.2, 0)
 	
-	freeze = false 
+	freeze = false
 	is_respawning = false
+	posisi_direset.emit()

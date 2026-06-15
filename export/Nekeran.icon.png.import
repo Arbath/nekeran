@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://dnmafv4s0vqul"
 path.s3tc="res://.godot/imported/Nekeran.icon.png-4b88da0703527a06b07f41c50d03a607.s3tc.ctex"
+path.etc2="res://.godot/imported/Nekeran.icon.png-4b88da0703527a06b07f41c50d03a607.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://export/Nekeran.icon.png"
-dest_files=["res://.godot/imported/Nekeran.icon.png-4b88da0703527a06b07f41c50d03a607.s3tc.ctex"]
+dest_files=["res://.godot/imported/Nekeran.icon.png-4b88da0703527a06b07f41c50d03a607.s3tc.ctex", "res://.godot/imported/Nekeran.icon.png-4b88da0703527a06b07f41c50d03a607.etc2.ctex"]
 
 [params]
 

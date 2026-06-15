@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://j4b8twsrvllc"
 path.s3tc="res://.godot/imported/awan-transparan.png-af30c7d2921de40a59a8cb5d6c3031e3.s3tc.ctex"
+path.etc2="res://.godot/imported/awan-transparan.png-af30c7d2921de40a59a8cb5d6c3031e3.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/awan-transparan.png"
-dest_files=["res://.godot/imported/awan-transparan.png-af30c7d2921de40a59a8cb5d6c3031e3.s3tc.ctex"]
+dest_files=["res://.godot/imported/awan-transparan.png-af30c7d2921de40a59a8cb5d6c3031e3.s3tc.ctex", "res://.godot/imported/awan-transparan.png-af30c7d2921de40a59a8cb5d6c3031e3.etc2.ctex"]
 
 [params]
 

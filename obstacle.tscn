@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://dklketntf7kbk"]
+
+[ext_resource type="Script" uid="uid://41kfw3s7e7ju" path="res://obstacle.gd" id="1_sl1jc"]
+[ext_resource type="Texture2D" uid="uid://c377fd2yj1erd" path="res://assets/pasir-halus.png" id="2_aubd6"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vcivv"]
+albedo_color = Color(1, 1, 1, 0)
+albedo_texture = ExtResource("2_aubd6")
+albedo_texture_force_srgb = true
+uv1_scale = Vector3(0.3, 0.3, 0.3)
+uv1_triplanar = true
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_sl1jc"]
+material = SubResource("StandardMaterial3D_vcivv")
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_sl1jc"]
+
+[node name="Obstacle" type="AnimatableBody3D" unique_id=1649669817]
+script = ExtResource("1_sl1jc")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1245361463]
+transform = Transform3D(-1.3113417e-08, 0.3, 0, -0.3, -1.3113417e-08, 0, 0, 0, 0.3, 0, -0.3295288, 0)
+mesh = SubResource("CylinderMesh_sl1jc")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1171488552]
+transform = Transform3D(-1.3113417e-08, 0.3, 0, -0.3, -1.3113417e-08, 0, 0, 0, 0.3, 0, -0.2841797, 0)
+shape = SubResource("CylinderShape3D_sl1jc")

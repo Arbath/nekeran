@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://ct7we7w1hh557"
 path.s3tc="res://.godot/imported/panah.png-8176fb29a42e23410a81e5da5dbd810f.s3tc.ctex"
+path.etc2="res://.godot/imported/panah.png-8176fb29a42e23410a81e5da5dbd810f.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/panah.png"
-dest_files=["res://.godot/imported/panah.png-8176fb29a42e23410a81e5da5dbd810f.s3tc.ctex"]
+dest_files=["res://.godot/imported/panah.png-8176fb29a42e23410a81e5da5dbd810f.s3tc.ctex", "res://.godot/imported/panah.png-8176fb29a42e23410a81e5da5dbd810f.etc2.ctex"]
 
 [params]
 
